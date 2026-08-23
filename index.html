@@ -92,18 +92,31 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 /* TABS */
 .tabs-wrap{padding:0 1.75rem;margin-bottom:1.5rem;overflow-x:auto;}
 .tabs{display:flex;gap:4px;background:var(--card);border-radius:var(--radius);padding:5px;border:1px solid var(--border);box-shadow:var(--shadow);width:max-content;}
-.tab{padding:8px 16px;border-radius:8px;border:none;background:transparent;font-size:12px;cursor:pointer;color:var(--text2);font-weight:500;transition:all .2s;white-space:nowrap;}
+.tab{padding:8px 16px;border-radius:8px;border:none;background:transparent;font-size:12px;cursor:pointer;color:var(--text2);font-weight:500;transition:all .2s;white-space:nowrap;display:inline-flex;align-items:center;gap:0;}
+.tab-icon{width:18px;height:18px;flex-shrink:0;display:none;}
 .tab.active{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(76,63,224,.35);}
 @media (min-width:901px){
-  .tabs-wrap{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);padding:0;margin:0;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,var(--navy3));z-index:100;box-shadow:4px 0 24px rgba(76,63,224,.15);}
-  .tabs-wrap::before{content:'🎓 HIKMA';display:block;color:#fff;font-family:'Amiri',serif;font-size:20px;font-weight:800;padding:26px 24px 22px;letter-spacing:.5px;}
+  .tabs-wrap{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);padding:0;margin:0;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,var(--navy3));z-index:100;box-shadow:4px 0 24px rgba(76,63,224,.15);transition:width .22s ease;}
+  .tabs-wrap::before{content:'🎓 HIKMA';display:block;color:#fff;font-family:'Amiri',serif;font-size:20px;font-weight:800;padding:26px 52px 22px 24px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;}
   .tabs{display:flex;flex-direction:column;gap:3px;background:none;border:none;box-shadow:none;padding:0 14px 20px;width:100%;min-height:calc(100vh - 90px);}
-  .tab{color:rgba(255,255,255,.75);text-align:left;padding:11px 16px;border-radius:12px;font-size:13px;display:flex;align-items:center;gap:10px;}
+  .tab{color:rgba(255,255,255,.75);text-align:left;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden;}
+  .tab .tab-icon{display:block;color:rgba(255,255,255,.75);}
+  .tab.active .tab-icon{color:var(--navy);}
   .tab:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .tab:hover .tab-icon{color:#fff;}
   .tab.active{background:#fff;color:var(--navy);box-shadow:0 4px 14px rgba(0,0,0,.15);}
   .tab[data-tab="__reorder__"]{margin-top:auto;}
-  .app{margin-left:var(--sidebar-w);}
+  .app{margin-left:var(--sidebar-w);transition:margin-left .22s ease;}
+  .sidebar-toggle{position:fixed;top:22px;left:calc(var(--sidebar-w) - 16px);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:101;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--navy);transition:left .22s ease;}
+  body.sidebar-collapsed .tabs-wrap{width:68px;}
+  body.sidebar-collapsed .tabs-wrap::before{content:'🎓';padding:26px 0 22px;text-align:center;}
+  body.sidebar-collapsed .tab{justify-content:center;padding:12px 0;gap:0;}
+  body.sidebar-collapsed .tab .tab-icon{width:20px;height:20px;margin:0;}
+  body.sidebar-collapsed .tab span.tab-label{display:none;}
+  body.sidebar-collapsed .app{margin-left:68px;}
+  body.sidebar-collapsed .sidebar-toggle{left:52px;}
 }
+@media (max-width:900px){.sidebar-toggle{display:none;}}
 .tab:hover:not(.active){background:var(--bg2);}
 .hidden{display:none!important;}
 .page-content{padding:0 1.75rem;animation:fadeIn .35s ease;}
@@ -209,6 +222,62 @@ body.night-mode .faculty-badge{color:var(--gold2);border-color:rgba(227,193,88,.
 @keyframes shineSweep{0%{left:-60%;}100%{left:120%;}}
 .mobile-scroll-hint{display:none;font-size:11px;color:var(--text3);text-align:center;padding:4px 0 8px;}
 @media (max-width:640px){.mobile-scroll-hint{display:block;}}
+.mobile-award-cards{display:none;}
+.mobile-award-card{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--gold);border-radius:14px;padding:1rem;margin-bottom:12px;box-shadow:var(--shadow);}
+.mac-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.mac-info{flex:1;min-width:0;}
+.mac-name{font-weight:700;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mac-sub{font-size:11.5px;color:var(--text3);margin-top:2px;}
+.mac-coins{font-weight:800;font-size:16px;color:var(--gold);white-space:nowrap;}
+.mac-actions{display:flex;align-items:center;gap:8px;}
+.mac-actions .qbtn{width:38px;height:38px;font-size:18px;}
+.mac-actions .award-btn{flex:1;height:38px;font-size:13px;}
+@media (max-width:640px){
+  .desktop-table-only{display:none!important;}
+  .mobile-award-cards{display:block;}
+  .ch-row{flex-wrap:wrap;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:8px;background:var(--card);}
+  .ch-text-wrap{order:1;flex:1 1 100%!important;margin:6px 0 4px;}
+  .ch-name-pill{order:0;}
+  .ch-coins-pill,.ch-deduct-pill{order:2;}
+  .ch-admin-pill{order:3;}
+  .ch-date{order:4;flex:1;text-align:right;}
+  .ch-edit-btn,.ch-del-btn{order:5;}
+
+  /* Leaderboard rows */
+  .lb-row{gap:10px;padding:12px 14px;}
+  .lb-pos-medal{font-size:24px;width:32px;}
+  .lb-pos-num{font-size:15px;width:32px;}
+  .lb-name{font-size:13.5px;}
+  .lb-roll-num{font-size:11px;}
+  .lb-coin-pill{padding:6px 12px;font-size:13px;gap:3px;}
+
+  /* Faculty / Committee / Class Committee cards */
+  .faculty-card{padding:1rem;gap:12px;flex-wrap:wrap;}
+  .faculty-av{width:52px;height:52px;}
+  .faculty-name{font-size:15px;}
+  .faculty-role{font-size:12px;}
+  .faculty-card select{max-width:100%!important;width:100%;}
+
+  /* Coin System rows */
+  .coinsys-section{padding:1.1rem;}
+  .coinsys-section-hdr{flex-wrap:wrap;gap:8px;}
+  .coinsys-section-title{font-size:16px;}
+  .coinsys-item-name{font-size:13.5px;}
+  .coinsys-pill{font-size:12px;padding:4px 10px;}
+  .coinsys-banner-title{font-size:20px;}
+
+  /* Mentor battle vs row */
+  .mb-side{font-size:13px;gap:5px;}
+  .mb-box{padding:1rem;}
+  .mb-leading{font-size:12.5px;padding:.75rem .9rem;flex-wrap:wrap;}
+
+  /* Reports standings */
+  .sbar-row{gap:8px;}
+  .sbar-track{height:16px;}
+
+  /* Modal award/bulk selects */
+  .modal-body select,.modal-body input{font-size:13px;}
+}
 
 /* MENTOR BATTLE */
 .mb-box{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:1.5rem;}
@@ -244,6 +313,21 @@ body.night-mode .faculty-badge{color:var(--gold2);border-color:rgba(227,193,88,.
 .teams-banner-title{color:#fff;font-family:'Amiri',serif;font-size:24px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.25);}
 @media (max-width:640px){.teams-banner-title{font-size:18px;}}
 
+/* COIN SYSTEM PAGE */
+.coinsys-banner{background:linear-gradient(120deg,#F5A623,#FF7A45);border-radius:18px;padding:1.75rem 1.5rem;text-align:center;box-shadow:var(--shadow2);}
+.coinsys-banner-sub{color:rgba(255,255,255,.9);font-size:11px;letter-spacing:2px;font-weight:700;margin-bottom:6px;}
+.coinsys-banner-title{color:#fff;font-family:'Amiri',serif;font-size:26px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.25);}
+.coinsys-banner-note{color:rgba(255,255,255,.92);font-size:13px;margin-top:8px;font-weight:600;}
+.coinsys-section{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:1.5rem;margin-bottom:1.25rem;}
+.coinsys-section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.coinsys-section-title{font-family:'Amiri',serif;font-size:19px;font-weight:800;color:var(--ink);}
+.coinsys-sub-title{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 6px;}
+.coinsys-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bg2);gap:10px;}
+.coinsys-row:last-child{border-bottom:none;}
+.coinsys-item-name{font-size:14.5px;color:var(--text);font-weight:500;}
+.coinsys-pill{background:linear-gradient(135deg,#FFE8B0,#FFD27A);color:#7A4A00;border:1px solid #F0B94D;border-radius:16px;padding:5px 14px;font-size:13px;font-weight:800;white-space:nowrap;}
+body.night-mode .coinsys-pill{background:linear-gradient(135deg,#5c4419,#4a370f);color:#FFD27A;border-color:#7a5a1f;}
+
 
 @media (max-width:640px){.student-card-grid{grid-template-columns:repeat(2,1fr);gap:12px;}.student-card{padding:1.25rem .9rem;}.student-card-av{width:76px;height:76px;}.student-card-name{font-size:15px;}.student-card-coins{font-size:17px;}}
 
@@ -273,7 +357,7 @@ body.night-mode .faculty-badge{color:var(--gold2);border-color:rgba(227,193,88,.
 /* COIN HISTORY */
 .ch-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--bg2);transition:background .15s;}
 .ch-row:hover{background:var(--bg);}
-.ch-name-pill{background:#6C5CE7;color:#6ee7b7;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap;min-width:80px;text-align:center;}
+.ch-name-pill{background:#6C5CE7;color:#fff;border-radius:20px;padding:4px 12px;font-size:12px;font-weight:600;white-space:nowrap;min-width:80px;text-align:center;}
 .ch-category{flex:1;font-size:13px;color:var(--text);}
 .ch-coins-pill{background:#92400e;color:#fcd34d;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:700;white-space:nowrap;}
 .ch-admin-pill{background:#1e3a8a;color:#93c5fd;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap;}
@@ -473,18 +557,20 @@ body.guest-mode .profile-av{pointer-events:none;}
 
 <div class="tabs-wrap">
 <div class="tabs" id="tabs-bar">
-  <button class="tab active" data-tab="overview" onclick="showTab('overview')">📋 Overview</button>
-  <button class="tab admin-tab" data-tab="coins" onclick="showTab('coins')">💰 Gold Coins</button>
-  <button class="tab" data-tab="leaderboard" onclick="showTab('leaderboard')">🏆 Leaderboard</button>
-  <button class="tab" data-tab="history" onclick="showTab('history')">📜 Coin History</button>
-  <button class="tab" data-tab="achievements" onclick="showTab('achievements')">⭐ Achievements</button>
-  <button class="tab" data-tab="reports" onclick="showTab('reports')">📊 Reports</button>
-  <button class="tab" data-tab="faculty" onclick="showTab('faculty')">🧑‍🏫 Faculty</button>
-  <button class="tab" data-tab="teams" onclick="showTab('teams')">🏆 Teams</button>
-  <button class="tab admin-tab" data-tab="log" onclick="showTab('log')">🗒️ Log</button>
-  <button class="tab admin-only" data-tab="__reorder__" onclick="openReorderModal()" style="margin-left:auto;">⚙️ Reorder</button>
+  <button class="tab" data-tab="leaderboard" onclick="showTab('leaderboard')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h2.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7 5H4.5a2.5 2.5 0 0 0 0 5H7"/></svg><span class="tab-label">Leaderboard</span></button>
+  <button class="tab active" data-tab="overview" onclick="showTab('overview')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tab-label">Students</span></button>
+  <button class="tab" data-tab="faculty" onclick="showTab('faculty')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5"/><path d="M22 10v6"/></svg><span class="tab-label">Faculties</span></button>
+  <button class="tab" data-tab="teams" onclick="showTab('teams')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tab-label">Mentee Teams</span></button>
+  <button class="tab" data-tab="coinsystem" onclick="showTab('coinsystem')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg><span class="tab-label">Categories</span></button>
+  <button class="tab" data-tab="reports" onclick="showTab('reports')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V11"/><path d="M12 17V7"/><path d="M16 17v-4"/></svg><span class="tab-label">Reports</span></button>
+  <button class="tab" data-tab="committee" onclick="showTab('committee')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg><span class="tab-label">HIKMA</span></button>
+  <button class="tab admin-tab" data-tab="history" onclick="showTab('history')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M4 4v4h4"/><path d="M12 8v4l3 3"/></svg><span class="tab-label">Admin Editing</span></button>
+  <button class="tab admin-tab" data-tab="coins" onclick="showTab('coins')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88.01.01"/></svg><span class="tab-label">Coins</span></button>
+  <button class="tab admin-tab" data-tab="log" onclick="showTab('log')"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg><span class="tab-label">Log</span></button>
+  <button class="tab admin-only" data-tab="__reorder__" onclick="openReorderModal()" style="margin-left:auto;"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h16"/><circle cx="17" cy="12" r="2"/></svg><span class="tab-label">Reorder</span></button>
 </div>
 </div>
+<button class="sidebar-toggle" id="sidebar-toggle-btn" onclick="toggleSidebar()">◀</button>
 
 <div class="page-content">
 
@@ -492,7 +578,7 @@ body.guest-mode .profile-av{pointer-events:none;}
 <div id="tab-overview">
   <div class="stats-row">
     <div class="stat"><div class="stat-icon">👥</div><div class="stat-label">Total Students</div><div class="stat-val">28</div></div>
-    <div class="stat"><div class="stat-icon">💰</div><div class="stat-label">Total Gold Coins</div><div class="stat-val" id="ov-c">0</div></div>
+    <div class="stat"><div class="stat-icon">💰</div><div class="stat-label">Total Coins</div><div class="stat-val" id="ov-c">0</div></div>
     <div class="stat"><div class="stat-icon">🏆</div><div class="stat-label">Top Student</div><div class="stat-val" id="ov-top" style="font-size:13px;padding-top:4px;">—</div></div>
   </div>
   <div class="section-title">All Students — Click to view profile</div>
@@ -503,7 +589,7 @@ body.guest-mode .profile-av{pointer-events:none;}
 <!-- COINS -->
 <div id="tab-coins" class="hidden">
   <div class="section-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <span>💰 Award Gold Coins</span>
+    <span>💰 Award Coins</span>
     <button class="admin-only modal-btn" style="width:auto;padding:0 16px;height:34px;font-size:12px;" onclick="openBulkAwardModal()">🎯 Bulk Award (Program / Event)</button>
   </div>
   <div class="controls">
@@ -517,13 +603,14 @@ body.guest-mode .profile-av{pointer-events:none;}
       <option value="mubtadi">🌱 Mubtadi</option>
     </select>
   </div>
-  <div class="mobile-scroll-hint">↔ Swipe sideways to see all columns</div>
-  <div class="table-wrap">
+  <div class="mobile-scroll-hint desktop-table-only">↔ Swipe sideways to see all columns</div>
+  <div class="table-wrap desktop-table-only">
     <div class="table-head" style="grid-template-columns:50px 1fr 110px 100px 120px 200px 100px;min-width:760px;">
       <div class="th">Adm.</div><div class="th">Name</div><div class="th">Rank</div><div class="th">Coins</div><div class="th">Quick ±</div><div class="th">Achievement</div><div class="th">Award</div>
     </div>
     <div id="co-grid"></div>
   </div>
+  <div id="co-grid-mobile" class="mobile-award-cards"></div>
 </div>
 
 <!-- LEADERBOARD -->
@@ -565,26 +652,6 @@ body.guest-mode .profile-av{pointer-events:none;}
 </div>
 
 <!-- ACHIEVEMENTS -->
-<div id="tab-achievements" class="hidden">
-  <div class="ach-panel">
-    <div class="ach-panel-hdr"><div class="ach-panel-title">⭐ Achievement Categories</div></div>
-    <div id="ach-list"></div>
-    <div class="add-ach-form">
-      <input type="text" id="new-ach-name" placeholder="New achievement category name…">
-      <input type="number" id="new-ach-coins" placeholder="Coins" min="1">
-      <button onclick="addAchCategory()">+ Add Category</button>
-    </div>
-  </div>
-  <div class="section-title">Award Coins to Student</div>
-  <div class="mobile-scroll-hint">↔ Swipe sideways to see all columns</div>
-  <div class="table-wrap">
-    <div class="table-head" style="grid-template-columns:50px 1fr 110px 100px 210px 120px;min-width:670px;">
-      <div class="th">Adm.</div><div class="th">Name</div><div class="th">Rank</div><div class="th">Coins</div><div class="th">Achievement</div><div class="th">Award</div>
-    </div>
-    <div id="ach-grid"></div>
-  </div>
-</div>
-
 <!-- REPORTS -->
 <div id="tab-reports" class="hidden">
   <div class="stats-row">
@@ -660,6 +727,31 @@ body.guest-mode .profile-av{pointer-events:none;}
   <div id="mentor-battle-box"></div>
 </div>
 
+<div id="tab-committee" class="hidden">
+  <div class="teams-banner">
+    <div class="teams-banner-sub">HIKMA — FIRST BATCH</div>
+    <div class="teams-banner-title">🏛️ HIKMA Class Union Committee</div>
+  </div>
+
+  <div class="section-title" style="margin-top:1.5rem;">Executive Committee</div>
+  <div class="faculty-list" id="exec-committee-list"></div>
+
+  <div class="section-title" style="margin-top:2rem;">Wing Coordinators</div>
+  <div class="faculty-list" id="wing-committee-list"></div>
+</div>
+
+<div id="tab-coinsystem" class="hidden">
+  <div class="coinsys-banner">
+    <div class="coinsys-banner-sub">HIKMA — FIRST BATCH</div>
+    <div class="coinsys-banner-title">🪙 Coin System</div>
+    <div class="coinsys-banner-note">All categories &amp; coin values — open to everyone</div>
+  </div>
+  <div class="admin-only" style="margin:1.25rem 0;">
+    <button class="modal-btn" style="width:auto;padding:0 18px;height:38px;" onclick="addCoinSection()">➕ Add New Section</button>
+  </div>
+  <div id="coinsys-list"></div>
+</div>
+
 <div id="tab-log" class="hidden">
   <div class="log-panel">
     <div class="log-hdr"><div class="log-hdr-title">🗒️ Activity Log</div></div>
@@ -685,7 +777,7 @@ body.guest-mode .profile-av{pointer-events:none;}
         </div>
       </div>
       <div class="pr-stats">
-        <div class="pr-stat"><div class="pr-stat-val" id="pr-coins"></div><div class="pr-stat-label">Gold Coins</div></div>
+        <div class="pr-stat"><div class="pr-stat-val" id="pr-coins"></div><div class="pr-stat-label">Coins</div></div>
         <div class="pr-stat"><div class="pr-stat-val" id="pr-rank" style="font-size:11px;"></div><div class="pr-stat-label">Rank</div></div>
         <div class="pr-stat"><div class="pr-stat-val" id="pr-classrank"></div><div class="pr-stat-label">Class Rank</div></div>
         <div class="pr-stat"><div class="pr-stat-val" id="pr-ach-count"></div><div class="pr-stat-label">Awards</div></div>
@@ -698,7 +790,7 @@ body.guest-mode .profile-av{pointer-events:none;}
         <div class="profile-info-grid">
           <div class="profile-info-item"><div class="profile-info-label">Admission No.</div><div class="profile-info-val"><input type="text" id="pr-adm" placeholder="Enter…" onchange="saveStudentField('admNo',this.value)"></div></div>
           <div class="profile-info-item"><div class="profile-info-label">Roll No.</div><div class="profile-info-val" id="pr-roll-val"></div></div>
-          <div class="profile-info-item"><div class="profile-info-label">Total Gold Coins</div><div class="profile-info-val" id="pr-coins-val"></div></div>
+          <div class="profile-info-item"><div class="profile-info-label">Total Coins</div><div class="profile-info-val" id="pr-coins-val"></div></div>
           <div class="profile-info-item"><div class="profile-info-label">Total Achievements</div><div class="profile-info-val" id="pr-total-ach"></div></div>
         </div>
       </div>
@@ -730,13 +822,17 @@ body.guest-mode .profile-av{pointer-events:none;}
 <div class="modal-overlay hidden" id="award-modal">
   <div class="modal-box">
     <div class="modal-hdr">
-      <div class="modal-title">💰 Award Gold Coins</div>
+      <div class="modal-title">💰 Award Coins</div>
       <button class="modal-close" onclick="closeAwardModal()">✕</button>
     </div>
     <div class="modal-body">
       <div id="award-student-info" style="background:var(--bg);border-radius:8px;padding:10px;margin-bottom:1rem;font-size:13px;font-weight:600;color:var(--ink);"></div>
       <div class="modal-field">
-        <label class="modal-label">Achievement Category</label>
+        <label class="modal-label">Section</label>
+        <select id="modal-section-sel" onchange="syncModalAchOptions()" style="width:100%;height:40px;border:1.5px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;outline:none;"></select>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Category</label>
         <select id="modal-ach-sel" style="width:100%;height:40px;border:1.5px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;outline:none;"></select>
       </div>
       <div class="modal-field">
@@ -768,7 +864,11 @@ body.guest-mode .profile-av{pointer-events:none;}
     </div>
     <div class="modal-body">
       <div class="modal-field">
-        <label class="modal-label">Achievement Category</label>
+        <label class="modal-label">Section</label>
+        <select id="bulk-section-sel" onchange="syncBulkAchOptions()" style="width:100%;height:40px;border:1.5px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;outline:none;"></select>
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Category</label>
         <select id="bulk-ach-sel" style="width:100%;height:40px;border:1.5px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;outline:none;"></select>
       </div>
       <div class="modal-field">
@@ -843,6 +943,7 @@ body.guest-mode .profile-av{pointer-events:none;}
 </div>
 
 <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+<input type="file" id="wing-logo-input" accept="image/*" style="display:none" onchange="handleWingLogoUpload(event)">
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -865,7 +966,7 @@ onAuthStateChanged(auth,(user)=>{authReady=!!user;});
 
 const ADMINS={faris:'Usthad Faris Hudawi',ismayil:'Usthad Ismayil Wafy',sharafu:'Usthad Sharafudheen Hudawi'};
 const ADMIN_FULL={faris:'Usthad Faris Hudawi, Feroke',ismayil:'Usthad Ismayil Wafy, Velliyode',sharafu:'Usthad Sharafudheen Hudawi, Kondotty'};
-const PASSWORDS={faris:'1540',ismayil:'1122',sharafu:'hikma'};
+const PASSWORDS={faris:'1540',ismayil:'1122',sharafu:'5100'};
 let currentAdmin=null,currentProfileRoll=null,awardTargetRoll=null,editTargetRoll=null,editTargetIdx=null,viewOnlyMode=false;
 function blockIfGuest(){if(viewOnlyMode){alert('👀 You are in View Only mode. Please ask an admin to log in to make changes.');return true;}return false;}
 window.toggleNightMode=function(){
@@ -877,8 +978,23 @@ window.toggleNightMode=function(){
 (function(){
   try{if(localStorage.getItem('hikma-theme')==='night'){document.body.classList.add('night-mode');}}catch(e){}
 })();
+window.toggleSidebar=function(){
+  const collapsed=document.body.classList.toggle('sidebar-collapsed');
+  const btn=document.getElementById('sidebar-toggle-btn');
+  if(btn)btn.textContent=collapsed?'▶':'◀';
+  try{localStorage.setItem('hikma-sidebar',collapsed?'collapsed':'open');}catch(e){}
+};
+(function(){
+  try{
+    if(localStorage.getItem('hikma-sidebar')==='collapsed'){
+      document.body.classList.add('sidebar-collapsed');
+      const btn=document.getElementById('sidebar-toggle-btn');
+      if(btn)btn.textContent='▶';
+    }
+  }catch(e){}
+})();
 
-const TAB_LABELS={overview:'📋 Overview',coins:'💰 Gold Coins',leaderboard:'🏆 Leaderboard',history:'📜 Coin History',achievements:'⭐ Achievements',reports:'📊 Reports',faculty:'🧑\u200d🏫 Faculty',teams:'🏆 Teams',log:'🗒️ Log'};
+const TAB_LABELS={leaderboard:'🏆 Leaderboard',overview:'📋 Students',faculty:'🧑\u200d🏫 Faculties',teams:'🤝 Mentee Teams',coinsystem:'🗂️ Categories',reports:'📊 Reports',committee:'🏛️ HIKMA',history:'🛠️ Admin Editing',coins:'💰 Coins',log:'🗒️ Log'};
 function getTabOrder(){
   const bar=document.getElementById('tabs-bar');if(!bar)return[];
   return[...bar.querySelectorAll('.tab')].map(b=>b.dataset.tab).filter(t=>t&&t!=='__reorder__');
@@ -929,7 +1045,7 @@ window.saveReorder=function(){
   closeReorderModal();
 };
 window.resetReorder=function(){
-  const defaultOrder=['overview','coins','leaderboard','history','achievements','reports','faculty','teams','log'];
+  const defaultOrder=['leaderboard','overview','faculty','teams','coinsystem','reports','committee','history','coins','log'];
   applyTabOrder(defaultOrder);
   try{localStorage.removeItem('hikma-tab-order');}catch(e){}
   closeReorderModal();
@@ -962,27 +1078,99 @@ const studentData={};
 STUDENTS.forEach(s=>{studentData[s.roll]={coins:0,admNo:'',remarks:'',photo:null,achLog:[],monthCoins:{}};
 });
 
-let achievements=[
-  {id:1,name:"Publication — Writing (Story/Poem/Essay)",coins:10},
-  {id:2,name:"Publication — Picture/Artwork",coins:5},
-  {id:3,name:"Outside Activity (Masjid Speech/Paper Presentation)",coins:15},
-  {id:4,name:"Union Contest — 1st Place",coins:7},
-  {id:5,name:"Union Contest — 2nd Place",coins:5},
-  {id:6,name:"Union Contest — 3rd Place",coins:3},
-  {id:7,name:"Weekly GK Quiz — 1st Place",coins:5},
-  {id:8,name:"Weekly GK Quiz — 2nd Place",coins:3},
-  {id:9,name:"Weekly GK Quiz — 3rd Place",coins:1},
-  {id:10,name:"Selected Book Review",coins:3},
-  {id:11,name:"Class Teacher Program — 1st Place",coins:5},
-  {id:12,name:"Class Teacher Program — 2nd Place",coins:4},
-  {id:13,name:"Class Teacher Program — 3rd Place",coins:2},
-  {id:14,name:"Exam Topper — Above 95%",coins:20},
-  {id:15,name:"Exam Topper — Above 90%",coins:15},
-  {id:16,name:"Exam Topper — Above 85%",coins:10},
-  {id:17,name:"Exam Topper — Above 80%",coins:5},
-  {id:18,name:"Best Orator Performance",coins:5}
-];
+let achievements=[];
 let nextAchId=19;
+
+let coinSections=[
+  {id:1,title:'Publication',subs:[{title:null,items:[
+    {name:'Essay',coins:10},
+    {name:'Story',coins:7},
+    {name:'Poem',coins:5},
+    {name:'Picture/Painting',coins:5},
+    {name:'Class Magazine',coins:3},
+    {name:'Newspaper',coins:2}
+  ]}]},
+  {id:2,title:'Outer Activities',subs:[{title:null,items:[
+    {name:'Paper Presentation',coins:15},
+    {name:'Public Speech',coins:10}
+  ]}]},
+  {id:3,title:'Inner Campus Contest',subs:[{title:null,items:[
+    {name:'PAMS Scholarship',coins:15},
+    {name:'First',coins:7},
+    {name:'Second',coins:5},
+    {name:'Third',coins:3}
+  ]}]},
+  {id:4,title:'Campus Union',subs:[{title:null,items:[
+    {name:'First',coins:7},
+    {name:'Second',coins:5},
+    {name:'Third',coins:3}
+  ]}]},
+  {id:5,title:'Class Union',subs:[{title:null,items:[
+    {name:'First',coins:5},
+    {name:'Second',coins:3},
+    {name:'Third',coins:1}
+  ]}]},
+  {id:6,title:'Class Teacher Program',subs:[{title:null,items:[
+    {name:'First',coins:5},
+    {name:'Second',coins:4},
+    {name:'Third',coins:2},
+    {name:'Balarama Digest Quiz',coins:2},
+    {name:'Monthly GK Quiz First',coins:5},
+    {name:'Monthly GK Quiz Second',coins:3},
+    {name:'Monthly GK Quiz Third',coins:1}
+  ]}]},
+  {id:7,title:'Examination',subs:[
+    {title:'Semester Examination',items:[
+      {name:'95%+',coins:20},{name:'90%+',coins:18},{name:'85%+',coins:16},{name:'80%+',coins:14},{name:'75%+',coins:12},
+      {name:'70%+',coins:10},{name:'65%+',coins:8},{name:'60%+',coins:6},{name:'55%+',coins:4},{name:'50%+',coins:2}
+    ]},
+    {title:'CCE / Semester Exam Coins',items:[
+      {name:'95%+',coins:10},{name:'90%+',coins:9},{name:'85%+',coins:8},{name:'80%+',coins:7},{name:'75%+',coins:6},
+      {name:'70%+',coins:5},{name:'65%+',coins:4},{name:'60%+',coins:3},{name:'55%+',coins:2},{name:'50%+',coins:1}
+    ]}
+  ]},
+  {id:8,title:'Ibadath',subs:[{title:null,items:[
+    {name:'Al-Imam',coins:3},
+    {name:'Haddad Leading',coins:3},
+    {name:'Ziyarat / Dua',coins:3}
+  ]}]},
+  {id:9,title:'Special Appreciation',subs:[{title:null,items:[
+    {name:'Class Teacher',coins:0,note:'To be decided'},
+    {name:'Principal',coins:0,note:'To be decided'}
+  ]}]}
+];
+function rebuildAchievementsFromSections(){
+  const list=[];let id=1;
+  coinSections.forEach(sec=>{
+    sec.subs.forEach(sub=>{
+      sub.items.forEach(it=>{
+        const label=sub.title?(sub.title+' — '+it.name):it.name;
+        list.push({id:id++,name:label,coins:it.coins||0,sectionId:sec.id,sectionTitle:sec.title});
+      });
+    });
+  });
+  achievements=list;
+  nextAchId=id;
+}
+rebuildAchievementsFromSections();
+
+let committeeData={
+  exec:[
+    {key:'president',role:'President',roll:null,name:'Sabahath Abdullah VP'},
+    {key:'vp',role:'Vice President',roll:null,name:'Adhil A'},
+    {key:'secretary',role:'Secretary',roll:null,name:'Shafi PP'},
+    {key:'jsecretary',role:'Joint Secretary',roll:null,name:'Aashir Khan'},
+    {key:'treasurer',role:'Treasurer',roll:null,name:'Hisham Latheef'},
+    {key:'auditor',role:'Auditor',roll:null,name:'Swalih M'}
+  ],
+  wings:[
+    {key:'library',role:'Library Wing',names:'Razan A, Mufeed',logo:null,emoji:'📚'},
+    {key:'language',role:'Language Wing',names:'Ayan Abdullah, Abdullah',logo:null,emoji:'🗣️'},
+    {key:'gk',role:'GK Wing',names:'Hyder Ali, Abdan',logo:null,emoji:'🧠'},
+    {key:'sports',role:'Sports Wing',names:'Adam, Rabeeh NK',logo:null,emoji:'⚽'},
+    {key:'arts',role:'Arts Wing',names:'Nidan, Afnan',logo:null,emoji:'🎨'}
+  ]
+};
 const logs=[];
 
 function col(r){return COLORS[r%COLORS.length];}
@@ -1006,6 +1194,14 @@ async function saveAchievementsToFirebase(){
   showSaving();
   try{await setDoc(doc(db,'config','achievements'),{list:achievements,nextId:nextAchId});}catch(e){}
 }
+async function saveCommitteeToFirebase(){
+  showSaving();
+  try{await setDoc(doc(db,'config','committee'),committeeData);}catch(e){}
+}
+async function saveCoinSectionsToFirebase(){
+  showSaving();
+  try{await setDoc(doc(db,'config','coinSections'),{sections:coinSections});}catch(e){}
+}
 async function saveLogToFirebase(){
   try{await setDoc(doc(db,'config','logs'),{entries:logs.slice(0,50)});}catch(e){}
 }
@@ -1015,8 +1211,11 @@ async function loadAllFromFirebase(){
       const d=await getDoc(doc(db,'students','roll_'+s.roll));
       if(d.exists()){const data=d.data();studentData[s.roll]={coins:data.coins||0,admNo:data.admNo||'',remarks:data.remarks||'',photo:data.photo||null,achLog:data.achLog||[],monthCoins:data.monthCoins||{}};}
     }
-    const achDoc=await getDoc(doc(db,'config','achievements'));
-    if(achDoc.exists()){const data=achDoc.data();achievements=data.list||achievements;nextAchId=data.nextId||nextAchId;}
+    const commDoc=await getDoc(doc(db,'config','committee'));
+    if(commDoc.exists()){const data=commDoc.data();if(data.exec)committeeData.exec=data.exec;if(data.wings)committeeData.wings=data.wings;}
+    const csDoc=await getDoc(doc(db,'config','coinSections'));
+    if(csDoc.exists()&&csDoc.data().sections)coinSections=csDoc.data().sections;
+    rebuildAchievementsFromSections();
     const logDoc=await getDoc(doc(db,'config','logs'));
     if(logDoc.exists()&&logDoc.data().entries){logs.push(...logDoc.data().entries);const lp=document.getElementById('log-panel');if(lp&&logs.length>0)lp.innerHTML=logs.join('');}
   }catch(e){console.error(e);}
@@ -1129,13 +1328,20 @@ window.openAwardModal=function(roll){
   awardTargetRoll=roll;
   const s=STUDENTS.find(s=>s.roll===roll);
   document.getElementById('award-student-info').textContent=s.name+' (Adm. '+roll+') · Current coins: '+studentData[roll].coins+' 💰';
+  const secSel=document.getElementById('modal-section-sel');
+  secSel.innerHTML=coinSections.map(sec=>'<option value="'+sec.id+'">'+sec.title+'</option>').join('');
+  syncModalAchOptions();
+  document.getElementById('modal-notes').value='';
+  document.getElementById('award-modal').classList.remove('hidden');
+};
+window.syncModalAchOptions=function(){
+  const secId=parseInt(document.getElementById('modal-section-sel').value);
   const sel=document.getElementById('modal-ach-sel');
-  sel.innerHTML=achievements.map(a=>'<option value="'+a.id+'">'+a.name+' ('+a.coins+' 💰)</option>').join('');
+  const filtered=achievements.filter(a=>a.sectionId===secId);
+  sel.innerHTML=filtered.map(a=>'<option value="'+a.id+'">'+a.name+' ('+a.coins+' 💰)</option>').join('');
   const amtInput=document.getElementById('modal-coins-amt');
   const syncAmt=()=>{const ach=achievements.find(a=>a.id===parseInt(sel.value));amtInput.value=ach?ach.coins:0;};
   sel.onchange=syncAmt;syncAmt();
-  document.getElementById('modal-notes').value='';
-  document.getElementById('award-modal').classList.remove('hidden');
 };
 window.adjustModalCoins=function(dir){
   const amtInput=document.getElementById('modal-coins-amt');
@@ -1148,12 +1354,13 @@ window.confirmAward=async function(isAward){
   if(!awardTargetRoll)return;
   const id=parseInt(document.getElementById('modal-ach-sel').value);
   const ach=achievements.find(a=>a.id===id);if(!ach)return;
+  const fullName=(ach.sectionTitle?ach.sectionTitle+' — ':'')+ach.name;
   const amt=Math.max(0,parseInt(document.getElementById('modal-coins-amt').value)||0);
   const notes=document.getElementById('modal-notes').value.trim();
   const delta=isAward?amt:-amt;
   const s=STUDENTS.find(s=>s.roll===awardTargetRoll);
   const entry={
-    name:ach.name,coins:amt,
+    name:fullName,coins:amt,
     date:new Date().toLocaleDateString('en-IN'),
     by:currentAdmin?ADMINS[currentAdmin]:'Admin',
     byKey:currentAdmin,
@@ -1166,7 +1373,7 @@ window.confirmAward=async function(isAward){
   } else {
     studentData[awardTargetRoll].achLog.unshift({...entry,type:'deduct',coins:amt});
   }
-  await changeCoin(awardTargetRoll,delta,ach.name,notes,!isAward);
+  await changeCoin(awardTargetRoll,delta,fullName,notes,!isAward);
   closeAwardModal();
   renderHistory();
 };
@@ -1176,15 +1383,22 @@ let bulkSelectedRolls=new Set();
 window.openBulkAwardModal=function(){
   if(blockIfGuest())return;
   bulkSelectedRolls=new Set();
-  const sel=document.getElementById('bulk-ach-sel');
-  sel.innerHTML=achievements.map(a=>'<option value="'+a.id+'">'+a.name+' ('+a.coins+' 💰)</option>').join('');
-  const amtInput=document.getElementById('bulk-coins-amt');
-  const syncAmt=()=>{const ach=achievements.find(a=>a.id===parseInt(sel.value));amtInput.value=ach?ach.coins:0;};
-  sel.onchange=syncAmt;syncAmt();
+  const secSel=document.getElementById('bulk-section-sel');
+  secSel.innerHTML=coinSections.map(sec=>'<option value="'+sec.id+'">'+sec.title+'</option>').join('');
+  syncBulkAchOptions();
   document.getElementById('bulk-notes').value='';
   document.getElementById('bulk-search').value='';
   renderBulkStudentList();
   document.getElementById('bulk-award-modal').classList.remove('hidden');
+};
+window.syncBulkAchOptions=function(){
+  const secId=parseInt(document.getElementById('bulk-section-sel').value);
+  const sel=document.getElementById('bulk-ach-sel');
+  const filtered=achievements.filter(a=>a.sectionId===secId);
+  sel.innerHTML=filtered.map(a=>'<option value="'+a.id+'">'+a.name+' ('+a.coins+' 💰)</option>').join('');
+  const amtInput=document.getElementById('bulk-coins-amt');
+  const syncAmt=()=>{const ach=achievements.find(a=>a.id===parseInt(sel.value));amtInput.value=ach?ach.coins:0;};
+  sel.onchange=syncAmt;syncAmt();
 };
 window.closeBulkAwardModal=function(){document.getElementById('bulk-award-modal').classList.add('hidden');};
 window.adjustBulkCoins=function(dir){
@@ -1223,13 +1437,14 @@ window.confirmBulkAward=async function(isAward){
   if(bulkSelectedRolls.size===0){alert('Please select at least one student.');return;}
   const id=parseInt(document.getElementById('bulk-ach-sel').value);
   const ach=achievements.find(a=>a.id===id);if(!ach)return;
+  const fullName=(ach.sectionTitle?ach.sectionTitle+' — ':'')+ach.name;
   const amt=Math.max(0,parseInt(document.getElementById('bulk-coins-amt').value)||0);
   const notes=document.getElementById('bulk-notes').value.trim();
-  if(!confirm((isAward?'Award ':'Deduct ')+amt+' coins '+(isAward?'to':'from')+' '+bulkSelectedRolls.size+' student(s) for "'+ach.name+'"?'))return;
+  if(!confirm((isAward?'Award ':'Deduct ')+amt+' coins '+(isAward?'to':'from')+' '+bulkSelectedRolls.size+' student(s) for "'+fullName+'"?'))return;
   const delta=isAward?amt:-amt;
   for(const roll of bulkSelectedRolls){
     const entry={
-      name:ach.name,coins:amt,
+      name:fullName,coins:amt,
       date:new Date().toLocaleDateString('en-IN'),
       by:currentAdmin?ADMINS[currentAdmin]:'Admin',
       byKey:currentAdmin,
@@ -1238,9 +1453,9 @@ window.confirmBulkAward=async function(isAward){
       ts:Date.now()
     };
     studentData[roll].achLog.unshift(entry);
-    await changeCoin(roll,delta,ach.name,notes,!isAward,true);
+    await changeCoin(roll,delta,fullName,notes,!isAward,true);
   }
-  showCelebrationToast('🎉 '+(isAward?'Awarded':'Deducted')+' '+amt+' 💰<br>to '+bulkSelectedRolls.size+' students<br><span style="font-size:14px;color:#FF7A59;">'+ach.name+'</span>');
+  showCelebrationToast('🎉 '+(isAward?'Awarded':'Deducted')+' '+amt+' 💰<br>to '+bulkSelectedRolls.size+' students<br><span style="font-size:14px;color:#FF7A59;">'+fullName+'</span>');
   launchConfetti();
   closeBulkAwardModal();
   renderHistory();
@@ -1360,7 +1575,27 @@ function achRow(s){
 }
 
 function renderOv(){const g=document.getElementById('ov-grid');const l=filterS('ov-search',null,'none');if(g)g.innerHTML=l.length?l.map(ovRow).join(''):'<div class="empty">No students found.</div>';}
-function renderCoins(){const g=document.getElementById('co-grid');const l=filterS('co-search','co-filter','rank');if(g)g.innerHTML=l.length?l.map(coinRow).join(''):'<div class="empty">No students found.</div>';}
+function renderCoins(){
+  const g=document.getElementById('co-grid');const l=filterS('co-search','co-filter','rank');
+  if(g)g.innerHTML=l.length?l.map(coinRow).join(''):'<div class="empty">No students found.</div>';
+  const gm=document.getElementById('co-grid-mobile');
+  if(gm)gm.innerHTML=l.length?l.map(coinCardMobile).join(''):'<div class="empty">No students found.</div>';
+}
+function coinCardMobile(s){
+  const r=getRank(studentData[s.roll].coins);
+  return'<div class="mobile-award-card">'+
+    '<div class="mac-top" onclick="openProfile('+s.roll+')" style="cursor:pointer;">'+
+      avEl(s,44)+
+      '<div class="mac-info"><div class="mac-name">'+s.name+'</div><div class="mac-sub">Adm. '+s.roll+' · <span class="rank-badge '+r.cls+'" style="padding:1px 8px;font-size:10px;">'+r.label+'</span></div></div>'+
+      '<div class="mac-coins">💰 '+studentData[s.roll].coins+'</div>'+
+    '</div>'+
+    '<div class="mac-actions">'+
+      '<button class="qbtn a" onclick="window.changeCoin('+s.roll+',1,\'Manual +1\',\'\',false)">+</button>'+
+      '<button class="qbtn d" onclick="window.changeCoin('+s.roll+',-1,\'Manual -1\',\'\',true)">−</button>'+
+      '<button class="award-btn" onclick="window.openAwardModal('+s.roll+')">💰 Award Coins</button>'+
+    '</div>'+
+  '</div>';
+}
 
 function renderHistory(){
   const q=(document.getElementById('ch-search')||{}).value||'';
@@ -1390,7 +1625,7 @@ function renderHistory(){
     const isDeduct=e.type==='deduct';
     return'<div class="ch-row">'+
       '<span class="ch-name-pill">'+firstName+'</span>'+
-      '<div style="flex:1;min-width:0;">'+
+      '<div class="ch-text-wrap" style="flex:1;min-width:0;">'+
         '<div class="ch-category">'+e.name+'</div>'+
         (e.notes?'<div class="ch-notes">📝 '+e.notes+'</div>':'')+
       '</div>'+
@@ -1419,6 +1654,130 @@ function laurelBranch(color,mirror){
   }
   return '<svg viewBox="0 0 70 65" width="34" height="32" style="overflow:visible;'+(mirror?'transform:scaleX(-1);':'')+'">'+leaves.join('')+'</svg>';
 }
+function renderCoinSystem(){
+  const box=document.getElementById('coinsys-list');if(!box)return;
+  box.innerHTML=coinSections.map(sec=>{
+    const subsHtml=sec.subs.map(sub=>{
+      const itemsHtml=sub.items.map((it,idx)=>{
+        const pill=it.note?('<span class="coinsys-pill">'+it.note+'</span>'):('<span class="coinsys-pill">'+it.coins+' coins</span>');
+        const delBtn='<button class="admin-only" onclick="deleteCoinItem('+sec.id+',\''+(sub.title||'')+'\','+idx+')" style="background:none;border:none;color:#c0392b;cursor:pointer;font-size:13px;margin-left:8px;">🗑️</button>';
+        return'<div class="coinsys-row"><span class="coinsys-item-name">'+it.name+'</span><span style="display:flex;align-items:center;">'+pill+delBtn+'</span></div>';
+      }).join('');
+      return(sub.title?'<div class="coinsys-sub-title">'+sub.title+'</div>':'')+itemsHtml;
+    }).join('');
+    return'<div class="coinsys-section">'+
+      '<div class="coinsys-section-hdr">'+
+        '<div class="coinsys-section-title">'+sec.title+'</div>'+
+        '<div class="admin-only" style="display:flex;gap:8px;">'+
+          '<button onclick="addCoinCategory('+sec.id+')" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--text2);cursor:pointer;">➕ Add Category</button>'+
+          '<button onclick="deleteCoinSection('+sec.id+')" style="background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:11px;color:#c0392b;cursor:pointer;">🗑️ Delete Section</button>'+
+        '</div>'+
+      '</div>'+
+      subsHtml+
+    '</div>';
+  }).join('');
+}
+window.addCoinSection=async function(){
+  if(blockIfGuest())return;
+  const title=prompt('New section title (e.g. "Sports Day"):');
+  if(!title||!title.trim())return;
+  const newId=Math.max(0,...coinSections.map(s=>s.id))+1;
+  coinSections.push({id:newId,title:title.trim(),subs:[{title:null,items:[]}]});
+  await saveCoinSectionsToFirebase();
+  rebuildAchievementsFromSections();
+  renderCoinSystem();
+};
+window.deleteCoinSection=async function(secId){
+  if(blockIfGuest())return;
+  const sec=coinSections.find(s=>s.id===secId);if(!sec)return;
+  if(!confirm('Delete the whole "'+sec.title+'" section and all its categories?'))return;
+  coinSections=coinSections.filter(s=>s.id!==secId);
+  await saveCoinSectionsToFirebase();
+  rebuildAchievementsFromSections();
+  renderCoinSystem();
+};
+window.addCoinCategory=async function(secId){
+  if(blockIfGuest())return;
+  const sec=coinSections.find(s=>s.id===secId);if(!sec)return;
+  const name=prompt('New category name (e.g. "Handwriting Competition"):');
+  if(!name||!name.trim())return;
+  const coinsStr=prompt('Coins for this category:','1');
+  const coinsVal=parseInt(coinsStr);
+  if(isNaN(coinsVal)||coinsVal<0){alert('Please enter a valid coin number.');return;}
+  if(!sec.subs.length)sec.subs.push({title:null,items:[]});
+  sec.subs[0].items.push({name:name.trim(),coins:coinsVal});
+  await saveCoinSectionsToFirebase();
+  rebuildAchievementsFromSections();
+  renderCoinSystem();
+};
+window.deleteCoinItem=async function(secId,subTitle,idx){
+  if(blockIfGuest())return;
+  const sec=coinSections.find(s=>s.id===secId);if(!sec)return;
+  const sub=sec.subs.find(s=>(s.title||'')===subTitle);if(!sub)return;
+  if(!confirm('Delete "'+sub.items[idx].name+'"?'))return;
+  sub.items.splice(idx,1);
+  await saveCoinSectionsToFirebase();
+  rebuildAchievementsFromSections();
+  renderCoinSystem();
+};
+function renderCommittee(){
+  const execBox=document.getElementById('exec-committee-list');
+  const wingBox=document.getElementById('wing-committee-list');
+  if(execBox){
+    execBox.innerHTML=committeeData.exec.map(m=>{
+      const linked=m.roll?STUDENTS.find(s=>s.roll===m.roll):null;
+      const d=linked?studentData[linked.roll]:null;
+      const displayName=linked?linked.name:m.name;
+      const av=(linked&&d&&d.photo)
+        ?'<img class="faculty-av" src="'+d.photo+'">'
+        :'<div class="faculty-av" style="background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text3);font-size:20px;">'+ini(displayName)+'</div>';
+      const clickAttr=linked?' onclick="openProfile('+linked.roll+')" style="cursor:pointer;"':'';
+      const linkSelect='<select class="admin-only" onchange="linkCommitteeRole(\''+m.key+'\',this.value)" style="margin-top:8px;font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text2);max-width:220px;">'+
+        '<option value="">— Not linked (custom name) —</option>'+
+        STUDENTS.map(s=>'<option value="'+s.roll+'" '+(m.roll===s.roll?'selected':'')+'>'+s.name+' (Adm.'+s.roll+')</option>').join('')+
+      '</select>';
+      return'<div class="faculty-card">'+
+        '<div'+clickAttr+'>'+av+'</div>'+
+        '<div style="flex:1;"><div class="faculty-name"'+clickAttr+'>'+displayName+'</div><span class="faculty-badge">'+m.role+'</span>'+linkSelect+'</div>'+
+      '</div>';
+    }).join('');
+  }
+  if(wingBox){
+    wingBox.innerHTML=committeeData.wings.map(w=>{
+      const av=w.logo
+        ?'<img class="faculty-av" src="'+w.logo+'">'
+        :'<div class="faculty-av" style="background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text3);font-size:20px;">'+w.emoji+'</div>';
+      return'<div class="faculty-card">'+av+
+        '<div style="flex:1;"><div class="faculty-name">'+w.names+'</div><span class="faculty-badge">'+w.role+'</span>'+
+        '<button class="admin-only" onclick="openWingLogoPicker(\''+w.key+'\')" style="display:block;margin-top:8px;font-size:11px;padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text2);cursor:pointer;">📷 Upload Wing Logo</button>'+
+        '</div></div>';
+    }).join('');
+  }
+}
+window.linkCommitteeRole=async function(key,val){
+  if(blockIfGuest())return;
+  const m=committeeData.exec.find(x=>x.key===key);if(!m)return;
+  m.roll=val?parseInt(val):null;
+  await saveCommitteeToFirebase();
+  renderCommittee();
+};
+let currentWingLogoKey=null;
+window.openWingLogoPicker=function(key){
+  if(blockIfGuest())return;
+  currentWingLogoKey=key;
+  document.getElementById('wing-logo-input').click();
+};
+window.handleWingLogoUpload=async function(e){
+  if(blockIfGuest())return;
+  const f=e.target.files[0];if(!f||!currentWingLogoKey)return;
+  const r=new FileReader();
+  r.onload=async ev=>{
+    const w=committeeData.wings.find(x=>x.key===currentWingLogoKey);
+    if(w){w.logo=ev.target.result;await saveCommitteeToFirebase();renderCommittee();}
+  };
+  r.readAsDataURL(f);
+  e.target.value='';
+};
 function renderClassCommittee(){
   const box=document.getElementById('class-committee-list');if(!box)return;
   const committee=[{roll:25,title:'Class Leader'},{roll:30,title:'Assistant Leader'}];
@@ -1539,26 +1898,27 @@ function renderLB(){
 
 function renderAchievements(){
   const al=document.getElementById('ach-list');
-  if(al)al.innerHTML=achievements.map((a,i)=>'<div class="ach-item"><div class="ach-num">'+(i+1)+'</div><span class="ach-name">'+a.name+'</span><span class="ach-coins">💰 '+a.coins+'</span><button class="del-btn" onclick="window.delAch('+a.id+')">✕</button></div>').join('');
+  if(al)al.innerHTML=achievements.map((a,i)=>'<div class="ach-item"><div class="ach-num">'+(i+1)+'</div><span class="ach-name">'+a.name+'</span><span class="ach-coins">💰 '+a.coins+'</span></div>').join('');
   const ag=document.getElementById('ach-grid');if(ag)ag.innerHTML=STUDENTS.map(achRow).join('');
 }
 
 function rerender(){
   const active=document.querySelector('.tab.active');if(!active)return;
   const t=active.textContent.trim();
-  if(t.includes('Overview'))renderOv();
-  else if(t.includes('Gold'))renderCoins();
+  if(t.includes('Students'))renderOv();
+  else if(t.includes('Coins'))renderCoins();
   else if(t.includes('Leader'))renderLB();
-  else if(t.includes('History'))renderHistory();
-  else if(t.includes('Achieve'))renderAchievements();
-  else if(t.includes('Teams')){renderClassCommittee();renderMentorBattle();}
+  else if(t.includes('Admin Editing'))renderHistory();
+  else if(t.includes('Mentee Teams')){renderClassCommittee();renderMentorBattle();}
+  else if(t.includes('HIKMA'))renderCommittee();
+  else if(t.includes('Categories'))renderCoinSystem();
   else if(t.includes('Reports')){renderClassTrendChart();renderStandingsBarList();}
 }
 
 window.showTab=function(name){
   if(viewOnlyMode&&(name==='coins'||name==='log'))name='overview';
-  const labels={overview:'Overview',coins:'Gold',leaderboard:'Leader',history:'History',achievements:'Achieve',reports:'Reports',faculty:'Faculty',teams:'Teams',log:'Log'};
-  ['overview','coins','leaderboard','history','achievements','reports','faculty','teams','log'].forEach(t=>{
+  const labels={overview:'Students',coins:'Coins',leaderboard:'Leader',history:'Admin Editing',reports:'Reports',faculty:'Faculties',teams:'Teams',committee:'HIKMA',coinsystem:'Categories',log:'Log'};
+  ['overview','coins','leaderboard','history','reports','faculty','teams','committee','coinsystem','log'].forEach(t=>{
     const el=document.getElementById('tab-'+t);if(el)el.classList.toggle('hidden',t!==name);
   });
   if(name==='faculty'){
@@ -1570,13 +1930,14 @@ window.showTab=function(name){
     renderClassCommittee();
     renderMentorBattle();
   }
+  if(name==='committee')renderCommittee();
+  if(name==='coinsystem')renderCoinSystem();
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent.includes(labels[name])));
   const pc=document.querySelector('.page-content');if(pc){pc.style.animation='none';requestAnimationFrame(()=>{pc.style.animation='fadeIn .35s ease';});}
   if(name==='overview')renderOv();
   else if(name==='coins')renderCoins();
   else if(name==='leaderboard'){renderLB();maybeCelebrateChampion();}
   else if(name==='history')renderHistory();
-  else if(name==='achievements')renderAchievements();
   else if(name==='reports'){initReports();renderClassTrendChart();renderStandingsBarList();}
 };
 
@@ -1906,13 +2267,13 @@ window.printStudentReport=function(roll){
     </div>
   </div>
   <div class="stats-grid">
-    <div class="stat-box"><div class="stat-label">Total Gold Coins</div><div class="stat-val" style="color:#FF7A59;">💰 ${studentData[roll].coins}</div></div>
+    <div class="stat-box"><div class="stat-label">Total Coins</div><div class="stat-val" style="color:#FF7A59;">💰 ${studentData[roll].coins}</div></div>
     <div class="stat-box"><div class="stat-label">Class Rank</div><div class="stat-val">#${cr}</div></div>
     <div class="stat-box"><div class="stat-label">Total Awards</div><div class="stat-val">${studentData[roll].achLog.length}</div></div>
     <div class="stat-box"><div class="stat-label">Rank Level</div><div class="stat-val" style="font-size:12px;padding-top:4px;">${rank.label}</div></div>
   </div>
   <div class="gold-line"></div>
-  ${Object.keys(mc).length>0?`<div class="section-hdr">📊 Month-wise Gold Coin Progress</div><div style="background:#f8f6f0;border:1px solid #e0ddd5;border-radius:8px;padding:14px;margin-bottom:14px;">${monthChart}</div>`:''}
+  ${Object.keys(mc).length>0?`<div class="section-hdr">📊 Month-wise Coin Progress</div><div style="background:#f8f6f0;border:1px solid #e0ddd5;border-radius:8px;padding:14px;margin-bottom:14px;">${monthChart}</div>`:''}
   <div class="section-hdr">🏅 Achievement History</div>
   ${studentData[roll].achLog.length>0?`<table>
     <thead><tr><th>#</th><th>Achievement</th><th>Type</th><th>Coins</th><th>Notes</th><th>Date</th><th>Awarded By</th></tr></thead>
